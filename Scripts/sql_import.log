@@ -1,0 +1,193 @@
+2026-04-28 12:10:53,170 - INFO - 
+======================================================================
+2026-04-28 12:10:53,170 - INFO - SQL SERVER IMPORT - LOAN PORTFOLIO RISK MONITORING
+2026-04-28 12:10:53,170 - INFO - Start Time: 2026-04-28 12:10:53
+2026-04-28 12:10:53,170 - INFO - ======================================================================
+
+2026-04-28 12:10:53,170 - INFO - Input CSV: C:\Loan Portfolio Risk Monitoring\Dataset\Processed_Loan_data.csv
+2026-04-28 12:10:53,170 - INFO - Target Server: localhost\SQLEXPRESS01
+2026-04-28 12:10:53,170 - INFO - Target Database: LoanPortfolioRiskMonitoring
+2026-04-28 12:10:53,170 - INFO - Target Table: LoanData
+2026-04-28 12:10:53,170 - INFO - Authentication: windows
+2026-04-28 12:10:53,170 - INFO - 
+[1/5] Loading CSV data...
+2026-04-28 12:10:53,569 - INFO - 
+[2/5] Connecting to SQL Server...
+2026-04-28 12:10:53,613 - INFO - Connection closed
+2026-04-28 12:13:35,266 - INFO - 
+======================================================================
+2026-04-28 12:13:35,266 - INFO - SQL SERVER IMPORT - LOAN PORTFOLIO RISK MONITORING
+2026-04-28 12:13:35,266 - INFO - Start Time: 2026-04-28 12:13:35
+2026-04-28 12:13:35,266 - INFO - ======================================================================
+
+2026-04-28 12:13:35,266 - INFO - Input CSV: C:\Loan Portfolio Risk Monitoring\Dataset\Processed_Loan_data.csv
+2026-04-28 12:13:35,266 - INFO - Target Server: localhost\SQLEXPRESS01
+2026-04-28 12:13:35,267 - INFO - Target Database: LoanPortfolioRiskMonitoring
+2026-04-28 12:13:35,267 - INFO - Target Table: LoanData
+2026-04-28 12:13:35,267 - INFO - Authentication: windows
+2026-04-28 12:13:35,267 - INFO - 
+[1/5] Loading CSV data...
+2026-04-28 12:13:35,545 - INFO - 
+[2/5] Connecting to SQL Server...
+2026-04-28 12:13:35,789 - INFO - 
+[3/5] Creating table...
+2026-04-28 12:13:36,084 - INFO - 
+[4/5] Inserting data...
+2026-04-28 12:13:39,717 - INFO - Inserted 1000/39717 rows (2.5%)
+2026-04-28 12:13:43,163 - INFO - Inserted 2000/39717 rows (5.0%)
+2026-04-28 12:13:46,116 - INFO - Inserted 3000/39717 rows (7.6%)
+2026-04-28 12:13:49,371 - INFO - Inserted 4000/39717 rows (10.1%)
+2026-04-28 12:13:52,443 - INFO - Inserted 5000/39717 rows (12.6%)
+2026-04-28 12:13:55,413 - INFO - Inserted 6000/39717 rows (15.1%)
+2026-04-28 12:13:58,387 - INFO - Inserted 7000/39717 rows (17.6%)
+2026-04-28 12:14:01,338 - INFO - Inserted 8000/39717 rows (20.1%)
+2026-04-28 12:14:04,066 - INFO - Inserted 9000/39717 rows (22.7%)
+2026-04-28 12:14:06,857 - INFO - Inserted 10000/39717 rows (25.2%)
+2026-04-28 12:14:09,760 - INFO - Inserted 11000/39717 rows (27.7%)
+2026-04-28 12:14:12,599 - INFO - Inserted 12000/39717 rows (30.2%)
+2026-04-28 12:14:15,311 - INFO - Inserted 13000/39717 rows (32.7%)
+2026-04-28 12:14:17,964 - INFO - Inserted 14000/39717 rows (35.2%)
+2026-04-28 12:14:20,644 - INFO - Inserted 15000/39717 rows (37.8%)
+2026-04-28 12:14:23,342 - INFO - Inserted 16000/39717 rows (40.3%)
+2026-04-28 12:14:26,118 - INFO - Inserted 17000/39717 rows (42.8%)
+2026-04-28 12:14:28,803 - INFO - Inserted 18000/39717 rows (45.3%)
+2026-04-28 12:14:31,690 - INFO - Inserted 19000/39717 rows (47.8%)
+2026-04-28 12:14:34,306 - INFO - Inserted 20000/39717 rows (50.4%)
+2026-04-28 12:14:36,942 - INFO - Inserted 21000/39717 rows (52.9%)
+2026-04-28 12:14:39,765 - INFO - Inserted 22000/39717 rows (55.4%)
+2026-04-28 12:14:42,525 - INFO - Inserted 23000/39717 rows (57.9%)
+2026-04-28 12:14:45,254 - INFO - Inserted 24000/39717 rows (60.4%)
+2026-04-28 12:14:48,156 - INFO - Inserted 25000/39717 rows (62.9%)
+2026-04-28 12:14:50,761 - INFO - Inserted 26000/39717 rows (65.5%)
+2026-04-28 12:14:53,209 - INFO - Inserted 27000/39717 rows (68.0%)
+2026-04-28 12:14:55,731 - INFO - Inserted 28000/39717 rows (70.5%)
+2026-04-28 12:14:58,462 - INFO - Inserted 29000/39717 rows (73.0%)
+2026-04-28 12:15:01,490 - INFO - Inserted 30000/39717 rows (75.5%)
+2026-04-28 12:15:04,061 - INFO - Inserted 31000/39717 rows (78.1%)
+2026-04-28 12:15:06,602 - INFO - Inserted 32000/39717 rows (80.6%)
+2026-04-28 12:15:09,161 - INFO - Inserted 33000/39717 rows (83.1%)
+2026-04-28 12:15:12,139 - INFO - Inserted 34000/39717 rows (85.6%)
+2026-04-28 12:15:15,057 - INFO - Inserted 35000/39717 rows (88.1%)
+2026-04-28 12:15:17,957 - INFO - Inserted 36000/39717 rows (90.6%)
+2026-04-28 12:15:21,096 - INFO - Inserted 37000/39717 rows (93.2%)
+2026-04-28 12:15:24,642 - INFO - Inserted 38000/39717 rows (95.7%)
+2026-04-28 12:15:28,531 - INFO - Inserted 39000/39717 rows (98.2%)
+2026-04-28 12:15:31,348 - INFO - Inserted 39717/39717 rows (100.0%)
+2026-04-28 12:15:31,350 - INFO - 
+[5/5] Creating indexes...
+2026-04-28 12:15:31,671 - INFO - 
+Verifying import...
+2026-04-28 12:15:31,767 - INFO - Connection closed
+2026-04-28 12:15:31,767 - INFO - 
+======================================================================
+2026-04-28 12:15:31,769 - INFO - End Time: 2026-04-28 12:15:31
+2026-04-28 12:15:31,769 - INFO - ======================================================================
+2026-04-28 13:23:10,472 - INFO - 
+======================================================================
+2026-04-28 13:23:10,472 - INFO - SQL SERVER IMPORT - LOAN PORTFOLIO RISK MONITORING
+2026-04-28 13:23:10,472 - INFO - Start Time: 2026-04-28 13:23:10
+2026-04-28 13:23:10,472 - INFO - ======================================================================
+
+2026-04-28 13:23:10,473 - INFO - Input CSV: C:\Loan Portfolio Risk Monitoring\Dataset\Processed_Loan_data.csv
+2026-04-28 13:23:10,473 - INFO - Target Server: localhost\SQLEXPRESS01
+2026-04-28 13:23:10,473 - INFO - Target Database: LoanPortfolioRiskMonitoring
+2026-04-28 13:23:10,473 - INFO - Target Table: LoanData
+2026-04-28 13:23:10,473 - INFO - Authentication: windows
+2026-04-28 13:23:10,474 - INFO - 
+[1/5] Loading CSV data...
+2026-04-28 13:23:11,027 - INFO - 
+[2/5] Connecting to SQL Server...
+2026-04-28 13:23:11,125 - INFO - 
+[3/5] Creating table...
+2026-04-28 13:23:11,317 - WARNING - Table LoanData already exists. Dropping it...
+2026-04-28 13:23:11,586 - ERROR - Failed to create table: ('42000', "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot add multiple PRIMARY KEY constraints to table 'LoanData'. (8110) (SQLExecDirectW)")
+2026-04-28 13:23:11,586 - ERROR - Failed to create table
+2026-04-28 13:23:11,587 - INFO - Connection closed
+2026-04-28 13:24:04,576 - INFO - 
+======================================================================
+2026-04-28 13:24:04,577 - INFO - SQL SERVER IMPORT - LOAN PORTFOLIO RISK MONITORING
+2026-04-28 13:24:04,577 - INFO - Start Time: 2026-04-28 13:24:04
+2026-04-28 13:24:04,577 - INFO - ======================================================================
+
+2026-04-28 13:24:04,577 - INFO - Input CSV: C:\Loan Portfolio Risk Monitoring\Dataset\Processed_Loan_data.csv
+2026-04-28 13:24:04,577 - INFO - Target Server: localhost\SQLEXPRESS01
+2026-04-28 13:24:04,577 - INFO - Target Database: LoanPortfolioRiskMonitoring
+2026-04-28 13:24:04,578 - INFO - Target Table: LoanData
+2026-04-28 13:24:04,578 - INFO - Authentication: windows
+2026-04-28 13:24:04,578 - INFO - 
+[1/5] Loading CSV data...
+2026-04-28 13:24:04,886 - INFO - 
+[2/5] Connecting to SQL Server...
+2026-04-28 13:24:04,933 - INFO - 
+[3/5] Creating table...
+2026-04-28 13:24:05,121 - ERROR - Failed to create table: ('42000', "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot add multiple PRIMARY KEY constraints to table 'LoanData'. (8110) (SQLExecDirectW)")
+2026-04-28 13:24:05,121 - ERROR - Failed to create table
+2026-04-28 13:24:05,122 - INFO - Connection closed
+2026-04-28 13:30:39,363 - INFO - 
+======================================================================
+2026-04-28 13:30:39,427 - INFO - SQL SERVER IMPORT - LOAN PORTFOLIO RISK MONITORING
+2026-04-28 13:30:39,427 - INFO - Start Time: 2026-04-28 13:30:39
+2026-04-28 13:30:39,428 - INFO - ======================================================================
+
+2026-04-28 13:30:39,428 - INFO - Input CSV: C:\Loan Portfolio Risk Monitoring\Dataset\Processed_Loan_data.csv
+2026-04-28 13:30:39,428 - INFO - Target Server: localhost\SQLEXPRESS01
+2026-04-28 13:30:39,429 - INFO - Target Database: LoanPortfolioRiskMonitoring
+2026-04-28 13:30:39,429 - INFO - Target Table: LoanData
+2026-04-28 13:30:39,429 - INFO - Authentication: windows
+2026-04-28 13:30:39,429 - INFO - 
+[1/5] Loading CSV data...
+2026-04-28 13:30:39,790 - INFO - 
+[2/5] Connecting to SQL Server...
+2026-04-28 13:30:39,867 - INFO - 
+[3/5] Creating table...
+2026-04-28 13:30:40,091 - INFO - 
+[4/5] Inserting data...
+2026-04-28 13:30:44,834 - INFO - Inserted 1000/39717 rows (2.5%)
+2026-04-28 13:30:48,853 - INFO - Inserted 2000/39717 rows (5.0%)
+2026-04-28 13:30:52,139 - INFO - Inserted 3000/39717 rows (7.6%)
+2026-04-28 13:30:55,817 - INFO - Inserted 4000/39717 rows (10.1%)
+2026-04-28 13:30:59,111 - INFO - Inserted 5000/39717 rows (12.6%)
+2026-04-28 13:31:02,365 - INFO - Inserted 6000/39717 rows (15.1%)
+2026-04-28 13:31:06,653 - INFO - Inserted 7000/39717 rows (17.6%)
+2026-04-28 13:31:10,378 - INFO - Inserted 8000/39717 rows (20.1%)
+2026-04-28 13:31:13,489 - INFO - Inserted 9000/39717 rows (22.7%)
+2026-04-28 13:31:19,993 - INFO - Inserted 10000/39717 rows (25.2%)
+2026-04-28 13:31:23,086 - INFO - Inserted 11000/39717 rows (27.7%)
+2026-04-28 13:31:26,115 - INFO - Inserted 12000/39717 rows (30.2%)
+2026-04-28 13:31:28,967 - INFO - Inserted 13000/39717 rows (32.7%)
+2026-04-28 13:31:31,882 - INFO - Inserted 14000/39717 rows (35.2%)
+2026-04-28 13:31:34,826 - INFO - Inserted 15000/39717 rows (37.8%)
+2026-04-28 13:31:37,698 - INFO - Inserted 16000/39717 rows (40.3%)
+2026-04-28 13:31:40,631 - INFO - Inserted 17000/39717 rows (42.8%)
+2026-04-28 13:31:43,520 - INFO - Inserted 18000/39717 rows (45.3%)
+2026-04-28 13:31:46,766 - INFO - Inserted 19000/39717 rows (47.8%)
+2026-04-28 13:31:49,534 - INFO - Inserted 20000/39717 rows (50.4%)
+2026-04-28 13:31:52,394 - INFO - Inserted 21000/39717 rows (52.9%)
+2026-04-28 13:31:55,510 - INFO - Inserted 22000/39717 rows (55.4%)
+2026-04-28 13:31:58,514 - INFO - Inserted 23000/39717 rows (57.9%)
+2026-04-28 13:32:01,548 - INFO - Inserted 24000/39717 rows (60.4%)
+2026-04-28 13:32:04,696 - INFO - Inserted 25000/39717 rows (62.9%)
+2026-04-28 13:32:07,622 - INFO - Inserted 26000/39717 rows (65.5%)
+2026-04-28 13:32:10,438 - INFO - Inserted 27000/39717 rows (68.0%)
+2026-04-28 13:32:13,584 - INFO - Inserted 28000/39717 rows (70.5%)
+2026-04-28 13:32:16,679 - INFO - Inserted 29000/39717 rows (73.0%)
+2026-04-28 13:32:19,987 - INFO - Inserted 30000/39717 rows (75.5%)
+2026-04-28 13:32:22,744 - INFO - Inserted 31000/39717 rows (78.1%)
+2026-04-28 13:32:25,473 - INFO - Inserted 32000/39717 rows (80.6%)
+2026-04-28 13:32:28,223 - INFO - Inserted 33000/39717 rows (83.1%)
+2026-04-28 13:32:31,429 - INFO - Inserted 34000/39717 rows (85.6%)
+2026-04-28 13:32:34,528 - INFO - Inserted 35000/39717 rows (88.1%)
+2026-04-28 13:32:37,664 - INFO - Inserted 36000/39717 rows (90.6%)
+2026-04-28 13:32:41,061 - INFO - Inserted 37000/39717 rows (93.2%)
+2026-04-28 13:32:44,885 - INFO - Inserted 38000/39717 rows (95.7%)
+2026-04-28 13:32:49,047 - INFO - Inserted 39000/39717 rows (98.2%)
+2026-04-28 13:32:51,956 - INFO - Inserted 39717/39717 rows (100.0%)
+2026-04-28 13:32:51,958 - INFO - 
+[5/5] Creating indexes...
+2026-04-28 13:32:52,264 - INFO - 
+Verifying import...
+2026-04-28 13:32:52,310 - INFO - Connection closed
+2026-04-28 13:32:52,310 - INFO - 
+======================================================================
+2026-04-28 13:32:52,311 - INFO - End Time: 2026-04-28 13:32:52
+2026-04-28 13:32:52,311 - INFO - ======================================================================

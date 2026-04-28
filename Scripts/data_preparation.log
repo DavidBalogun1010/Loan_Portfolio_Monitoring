@@ -1,0 +1,518 @@
+2026-04-27 17:15:07,332 - INFO - 
+======================================================================
+2026-04-27 17:15:07,332 - INFO - LOAN PORTFOLIO RISK MONITORING - DATA PREPARATION
+2026-04-27 17:15:07,332 - INFO - Start Time: 2026-04-27 17:15:07
+2026-04-27 17:15:07,347 - INFO - ======================================================================
+
+2026-04-27 17:15:07,347 - INFO - Loading data from C:\Loan Portfolio Risk Monitoring\Dataset\loan.csv
+2026-04-27 17:15:08,601 - INFO - Data loaded: 39717 rows, 111 columns
+2026-04-27 17:15:08,601 - INFO - 
+======================================================================
+2026-04-27 17:15:08,601 - INFO - First Approach: Removing columns with >40% null values
+2026-04-27 17:15:08,601 - INFO - ======================================================================
+2026-04-27 17:15:08,651 - INFO - Found 57 columns with >40% nulls
+2026-04-27 17:15:08,651 - INFO - Columns to drop: ['mths_since_last_delinq', 'mths_since_last_record', 'next_pymnt_d', 'mths_since_last_major_derog', 'annual_inc_joint', 'dti_joint', 'verification_status_joint', 'tot_coll_amt', 'tot_cur_bal', 'open_acc_6m', 'open_il_6m', 'open_il_12m', 'open_il_24m', 'mths_since_rcnt_il', 'total_bal_il', 'il_util', 'open_rv_12m', 'open_rv_24m', 'max_bal_bc', 'all_util', 'total_rev_hi_lim', 'inq_fi', 'total_cu_tl', 'inq_last_12m', 'acc_open_past_24mths', 'avg_cur_bal', 'bc_open_to_buy', 'bc_util', 'mo_sin_old_il_acct', 'mo_sin_old_rev_tl_op', 'mo_sin_rcnt_rev_tl_op', 'mo_sin_rcnt_tl', 'mort_acc', 'mths_since_recent_bc', 'mths_since_recent_bc_dlq', 'mths_since_recent_inq', 'mths_since_recent_revol_delinq', 'num_accts_ever_120_pd', 'num_actv_bc_tl', 'num_actv_rev_tl', 'num_bc_sats', 'num_bc_tl', 'num_il_tl', 'num_op_rev_tl', 'num_rev_accts', 'num_rev_tl_bal_gt_0', 'num_sats', 'num_tl_120dpd_2m', 'num_tl_30dpd', 'num_tl_90g_dpd_24m', 'num_tl_op_past_12m', 'pct_tl_nvr_dlq', 'percent_bc_gt_75', 'tot_hi_cred_lim', 'total_bal_ex_mort', 'total_bc_limit', 'total_il_high_credit_limit']
+2026-04-27 17:15:08,667 - INFO - Data shape after removal: (39717, 54)
+2026-04-27 17:15:08,674 - INFO - 
+======================================================================
+2026-04-27 17:15:08,675 - INFO - Second Approach: Filtering loan_status
+2026-04-27 17:15:08,675 - INFO - ======================================================================
+2026-04-27 17:15:08,702 - INFO - Original loan_status distribution:
+loan_status
+Fully Paid     32950
+Charged Off     5627
+Current         1140
+Name: count, dtype: int64
+2026-04-27 17:15:08,727 - INFO - Filtered loan_status distribution:
+loan_status
+Fully Paid     32950
+Charged Off     5627
+Current         1140
+Name: count, dtype: int64
+2026-04-27 17:15:08,727 - INFO - Data shape after filtering: (39717, 54)
+2026-04-27 17:15:08,727 - INFO - 
+======================================================================
+2026-04-27 17:15:08,727 - INFO - Third Approach: Removing columns with single unique value
+2026-04-27 17:15:08,727 - INFO - ======================================================================
+2026-04-27 17:15:08,827 - INFO - Found 9 columns with single value: ['pymnt_plan', 'initial_list_status', 'collections_12_mths_ex_med', 'policy_code', 'application_type', 'acc_now_delinq', 'chargeoff_within_12_mths', 'delinq_amnt', 'tax_liens']
+2026-04-27 17:15:08,840 - INFO - 
+======================================================================
+2026-04-27 17:15:08,840 - INFO - Fourth Approach: Removing redundant columns
+2026-04-27 17:15:08,840 - INFO - ======================================================================
+2026-04-27 17:15:08,841 - INFO - Dropping redundant columns: ['url', 'desc', 'id', 'member_id']
+2026-04-27 17:15:08,851 - INFO - Data shape after removal: (39717, 41)
+2026-04-27 17:15:08,859 - INFO - 
+======================================================================
+2026-04-27 17:15:08,859 - INFO - Fifth Approach: Converting percentage columns to float
+2026-04-27 17:15:08,859 - INFO - ======================================================================
+2026-04-27 17:15:08,879 - INFO - Converted int_rate
+2026-04-27 17:15:08,898 - INFO - Converted revol_util
+2026-04-27 17:15:08,898 - INFO - 
+======================================================================
+2026-04-27 17:15:08,898 - INFO - Sixth Approach: Converting emp_length to numeric
+2026-04-27 17:15:08,898 - INFO - ======================================================================
+2026-04-27 17:15:08,941 - INFO - Converted emp_length
+2026-04-27 17:15:08,941 - INFO - 
+======================================================================
+2026-04-27 17:15:08,941 - INFO - Seventh Approach: Handling categorical missing values
+2026-04-27 17:15:08,941 - INFO - ======================================================================
+2026-04-27 17:15:08,941 - INFO - Filled 2459 missing emp_title values with 'Unknown'
+2026-04-27 17:15:08,955 - INFO - Filled 71 missing last_pymnt_d values with 'Not Paid'
+2026-04-27 17:15:08,957 - INFO - Filled 2 missing last_credit_pull_d values with mode: May-16
+2026-04-27 17:15:08,957 - INFO - 
+======================================================================
+2026-04-27 17:15:08,957 - INFO - Eighth Approach: Handling numerical missing values
+2026-04-27 17:15:08,957 - INFO - ======================================================================
+2026-04-27 17:15:08,957 - INFO - Filled 697 missing pub_rec_bankruptcies values with 0
+2026-04-27 17:15:08,966 - INFO - Filled 1075 missing emp_length values with median: 4.0
+2026-04-27 17:15:08,968 - INFO - Filled 50 missing revol_util values with median: 49.3
+2026-04-27 17:15:08,968 - INFO - 
+======================================================================
+2026-04-27 17:15:08,969 - INFO - Ninth Approach: Converting and standardizing date columns
+2026-04-27 17:15:08,969 - INFO - ======================================================================
+2026-04-27 17:15:08,975 - INFO - Converted issue_d to datetime
+2026-04-27 17:15:08,981 - INFO - Converted last_credit_pull_d to datetime
+2026-04-27 17:15:11,734 - INFO - Adjusted and converted earliest_cr_line to datetime
+2026-04-27 17:15:11,734 - INFO - 
+======================================================================
+2026-04-27 17:15:11,734 - INFO - Tenth Approach: Creating Credit_history_length feature
+2026-04-27 17:15:11,734 - INFO - ======================================================================
+2026-04-27 17:15:11,734 - INFO - Created Credit_history_length
+2026-04-27 17:15:11,734 - INFO - Range: 17.48 to 80.32 years
+2026-04-27 17:15:11,734 - INFO - 
+======================================================================
+2026-04-27 17:15:11,734 - INFO - STEP 11: Creating credit_score feature
+2026-04-27 17:15:11,734 - INFO - ======================================================================
+2026-04-27 17:20:53,249 - INFO - 
+======================================================================
+2026-04-27 17:20:53,249 - INFO - LOAN PORTFOLIO RISK MONITORING - DATA PREPARATION
+2026-04-27 17:20:53,249 - INFO - Start Time: 2026-04-27 17:20:53
+2026-04-27 17:20:53,249 - INFO - ======================================================================
+
+2026-04-27 17:20:53,249 - INFO - Loading data from C:\Loan Portfolio Risk Monitoring\Dataset\loan.csv
+2026-04-27 17:20:54,326 - INFO - Data loaded: 39717 rows, 111 columns
+2026-04-27 17:20:54,326 - INFO - 
+======================================================================
+2026-04-27 17:20:54,326 - INFO - First Approach: Removing columns with >40% null values
+2026-04-27 17:20:54,326 - INFO - ======================================================================
+2026-04-27 17:20:54,376 - INFO - Found 57 columns with >40% nulls
+2026-04-27 17:20:54,376 - INFO - Columns to drop: ['mths_since_last_delinq', 'mths_since_last_record', 'next_pymnt_d', 'mths_since_last_major_derog', 'annual_inc_joint', 'dti_joint', 'verification_status_joint', 'tot_coll_amt', 'tot_cur_bal', 'open_acc_6m', 'open_il_6m', 'open_il_12m', 'open_il_24m', 'mths_since_rcnt_il', 'total_bal_il', 'il_util', 'open_rv_12m', 'open_rv_24m', 'max_bal_bc', 'all_util', 'total_rev_hi_lim', 'inq_fi', 'total_cu_tl', 'inq_last_12m', 'acc_open_past_24mths', 'avg_cur_bal', 'bc_open_to_buy', 'bc_util', 'mo_sin_old_il_acct', 'mo_sin_old_rev_tl_op', 'mo_sin_rcnt_rev_tl_op', 'mo_sin_rcnt_tl', 'mort_acc', 'mths_since_recent_bc', 'mths_since_recent_bc_dlq', 'mths_since_recent_inq', 'mths_since_recent_revol_delinq', 'num_accts_ever_120_pd', 'num_actv_bc_tl', 'num_actv_rev_tl', 'num_bc_sats', 'num_bc_tl', 'num_il_tl', 'num_op_rev_tl', 'num_rev_accts', 'num_rev_tl_bal_gt_0', 'num_sats', 'num_tl_120dpd_2m', 'num_tl_30dpd', 'num_tl_90g_dpd_24m', 'num_tl_op_past_12m', 'pct_tl_nvr_dlq', 'percent_bc_gt_75', 'tot_hi_cred_lim', 'total_bal_ex_mort', 'total_bc_limit', 'total_il_high_credit_limit']
+2026-04-27 17:20:54,402 - INFO - Data shape after removal: (39717, 54)
+2026-04-27 17:20:54,411 - INFO - 
+======================================================================
+2026-04-27 17:20:54,411 - INFO - Second Approach: Filtering loan_status
+2026-04-27 17:20:54,411 - INFO - ======================================================================
+2026-04-27 17:20:54,415 - INFO - Original loan_status distribution:
+loan_status
+Fully Paid     32950
+Charged Off     5627
+Current         1140
+Name: count, dtype: int64
+2026-04-27 17:20:54,445 - INFO - Filtered loan_status distribution:
+loan_status
+Fully Paid     32950
+Charged Off     5627
+Current         1140
+Name: count, dtype: int64
+2026-04-27 17:20:54,445 - INFO - Data shape after filtering: (39717, 54)
+2026-04-27 17:20:54,458 - INFO - 
+======================================================================
+2026-04-27 17:20:54,458 - INFO - Third Approach: Removing columns with single unique value
+2026-04-27 17:20:54,459 - INFO - ======================================================================
+2026-04-27 17:20:54,565 - INFO - Found 9 columns with single value: ['pymnt_plan', 'initial_list_status', 'collections_12_mths_ex_med', 'policy_code', 'application_type', 'acc_now_delinq', 'chargeoff_within_12_mths', 'delinq_amnt', 'tax_liens']
+2026-04-27 17:20:54,580 - INFO - 
+======================================================================
+2026-04-27 17:20:54,581 - INFO - Fourth Approach: Removing redundant columns
+2026-04-27 17:20:54,581 - INFO - ======================================================================
+2026-04-27 17:20:54,581 - INFO - Dropping redundant columns: ['url', 'desc', 'id', 'member_id']
+2026-04-27 17:20:54,590 - INFO - Data shape after removal: (39717, 41)
+2026-04-27 17:20:54,601 - INFO - 
+======================================================================
+2026-04-27 17:20:54,601 - INFO - Fifth Approach: Converting percentage columns to float
+2026-04-27 17:20:54,602 - INFO - ======================================================================
+2026-04-27 17:20:54,618 - INFO - Converted int_rate
+2026-04-27 17:20:54,641 - INFO - Converted revol_util
+2026-04-27 17:20:54,642 - INFO - 
+======================================================================
+2026-04-27 17:20:54,643 - INFO - Sixth Approach: Converting emp_length to numeric
+2026-04-27 17:20:54,643 - INFO - ======================================================================
+2026-04-27 17:20:54,683 - INFO - Converted emp_length
+2026-04-27 17:20:54,683 - INFO - 
+======================================================================
+2026-04-27 17:20:54,683 - INFO - Seventh Approach: Handling categorical missing values
+2026-04-27 17:20:54,683 - INFO - ======================================================================
+2026-04-27 17:20:54,694 - INFO - Filled 2459 missing emp_title values with 'Unknown'
+2026-04-27 17:20:54,701 - INFO - Filled 71 missing last_pymnt_d values with 'Not Paid'
+2026-04-27 17:20:54,702 - INFO - Filled 2 missing last_credit_pull_d values with mode: May-16
+2026-04-27 17:20:54,702 - INFO - 
+======================================================================
+2026-04-27 17:20:54,702 - INFO - Eighth Approach: Handling numerical missing values
+2026-04-27 17:20:54,702 - INFO - ======================================================================
+2026-04-27 17:20:54,709 - INFO - Filled 697 missing pub_rec_bankruptcies values with 0
+2026-04-27 17:20:54,711 - INFO - Filled 1075 missing emp_length values with median: 4.0
+2026-04-27 17:20:54,713 - INFO - Filled 50 missing revol_util values with median: 49.3
+2026-04-27 17:20:54,713 - INFO - 
+======================================================================
+2026-04-27 17:20:54,714 - INFO - Ninth Approach: Converting and standardizing date columns
+2026-04-27 17:20:54,714 - INFO - ======================================================================
+2026-04-27 17:20:54,721 - INFO - Converted issue_d to datetime
+2026-04-27 17:20:54,727 - INFO - Converted last_credit_pull_d to datetime
+2026-04-27 17:20:57,743 - INFO - Adjusted and converted earliest_cr_line to datetime
+2026-04-27 17:20:57,759 - INFO - 
+======================================================================
+2026-04-27 17:20:57,759 - INFO - Tenth Approach: Creating Credit_history_length feature
+2026-04-27 17:20:57,760 - INFO - ======================================================================
+2026-04-27 17:20:57,763 - INFO - Created Credit_history_length
+2026-04-27 17:20:57,763 - INFO - Range: 17.48 to 80.32 years
+2026-04-27 17:20:57,763 - INFO - 
+======================================================================
+2026-04-27 17:20:57,763 - INFO - STEP 11: Creating credit_score feature
+2026-04-27 17:20:57,763 - INFO - ======================================================================
+2026-04-27 17:20:57,778 - INFO - Created credit_score
+2026-04-27 17:20:57,778 - INFO - Range: 0.5715 to 1.0000
+2026-04-27 17:20:57,779 - INFO - 
+======================================================================
+2026-04-27 17:20:57,779 - INFO - STEP 12: Standardizing emp_title and creating new_emp_title
+2026-04-27 17:20:57,780 - INFO - ======================================================================
+2026-04-27 17:20:57,811 - INFO - Standardized 14 title variations
+2026-04-27 17:20:57,860 - INFO - Created new_emp_title with 44 unique categories
+2026-04-27 17:20:57,875 - INFO - 
+======================================================================
+2026-04-27 17:20:57,875 - INFO - STEP 13: Creating Last Payment Made indicator
+2026-04-27 17:20:57,875 - INFO - ======================================================================
+2026-04-27 17:20:57,876 - INFO - Created Last_Payment_Made
+2026-04-27 17:20:57,889 - INFO - Distribution:
+Last_Payment_Made
+Paid        39646
+Not Paid       71
+Name: count, dtype: int64
+2026-04-27 17:20:57,889 - INFO - 
+======================================================================
+2026-04-27 17:20:57,889 - INFO - STEP 15: Cleaning up employee title columns
+2026-04-27 17:20:57,889 - INFO - ======================================================================
+2026-04-27 17:20:57,902 - INFO - Dropped original emp_title column
+2026-04-27 17:20:57,930 - INFO - Renamed new_emp_title to emp_title
+2026-04-27 17:20:57,931 - INFO - 
+======================================================================
+2026-04-27 17:20:57,931 - INFO - STEP 16: Data Validation
+2026-04-27 17:20:57,931 - INFO - ======================================================================
+2026-04-27 17:20:57,931 - INFO - 
+Final Dataset Info:
+2026-04-27 17:20:57,931 - INFO - Shape: (39717, 45)
+2026-04-27 17:20:57,931 - INFO - Columns: 45
+2026-04-27 17:20:57,931 - INFO - Rows: 39717
+2026-04-27 17:20:57,962 - WARNING - 
+Remaining null values:
+title    11
+dtype: int64
+2026-04-27 17:20:57,962 - INFO - 
+Data Types Summary:
+2026-04-27 17:20:57,964 - INFO - Numerical columns: 28
+2026-04-27 17:20:57,973 - INFO - Categorical columns: 14
+2026-04-27 17:20:57,973 - INFO - 
+Loan Status Distribution:
+2026-04-27 17:20:57,977 - INFO - 
+loan_status
+Fully Paid     32950
+Charged Off     5627
+Current         1140
+Name: count, dtype: int64
+2026-04-27 17:20:57,977 - INFO - 
+======================================================================
+2026-04-27 17:20:57,978 - INFO - STEP 17: Exporting data
+2026-04-27 17:20:57,978 - INFO - ======================================================================
+2026-04-27 17:20:59,921 - INFO - Data exported successfully to: C:\Loan Portfolio Risk Monitoring\Dataset\Processed_Loan_data.csv
+2026-04-27 17:20:59,921 - INFO - File size: 12.23 MB
+2026-04-27 17:20:59,921 - INFO - 
+======================================================================
+2026-04-27 17:20:59,924 - INFO - End Time: 2026-04-27 17:20:59
+2026-04-27 17:20:59,924 - INFO - ======================================================================
+2026-04-28 13:22:16,625 - INFO - 
+======================================================================
+2026-04-28 13:22:16,637 - INFO - LOAN PORTFOLIO RISK MONITORING - DATA PREPARATION
+2026-04-28 13:22:16,638 - INFO - Start Time: 2026-04-28 13:22:16
+2026-04-28 13:22:16,638 - INFO - ======================================================================
+
+2026-04-28 13:22:16,638 - INFO - Loading data from C:\Loan Portfolio Risk Monitoring\Dataset\loan.csv
+2026-04-28 13:22:17,669 - INFO - Data loaded: 39717 rows, 111 columns
+2026-04-28 13:22:17,669 - INFO - 
+======================================================================
+2026-04-28 13:22:17,670 - INFO - First Approach: Removing columns with >40% null values
+2026-04-28 13:22:17,670 - INFO - ======================================================================
+2026-04-28 13:22:17,714 - INFO - Found 57 columns with >40% nulls
+2026-04-28 13:22:17,714 - INFO - Columns to drop: ['mths_since_last_delinq', 'mths_since_last_record', 'next_pymnt_d', 'mths_since_last_major_derog', 'annual_inc_joint', 'dti_joint', 'verification_status_joint', 'tot_coll_amt', 'tot_cur_bal', 'open_acc_6m', 'open_il_6m', 'open_il_12m', 'open_il_24m', 'mths_since_rcnt_il', 'total_bal_il', 'il_util', 'open_rv_12m', 'open_rv_24m', 'max_bal_bc', 'all_util', 'total_rev_hi_lim', 'inq_fi', 'total_cu_tl', 'inq_last_12m', 'acc_open_past_24mths', 'avg_cur_bal', 'bc_open_to_buy', 'bc_util', 'mo_sin_old_il_acct', 'mo_sin_old_rev_tl_op', 'mo_sin_rcnt_rev_tl_op', 'mo_sin_rcnt_tl', 'mort_acc', 'mths_since_recent_bc', 'mths_since_recent_bc_dlq', 'mths_since_recent_inq', 'mths_since_recent_revol_delinq', 'num_accts_ever_120_pd', 'num_actv_bc_tl', 'num_actv_rev_tl', 'num_bc_sats', 'num_bc_tl', 'num_il_tl', 'num_op_rev_tl', 'num_rev_accts', 'num_rev_tl_bal_gt_0', 'num_sats', 'num_tl_120dpd_2m', 'num_tl_30dpd', 'num_tl_90g_dpd_24m', 'num_tl_op_past_12m', 'pct_tl_nvr_dlq', 'percent_bc_gt_75', 'tot_hi_cred_lim', 'total_bal_ex_mort', 'total_bc_limit', 'total_il_high_credit_limit']
+2026-04-28 13:22:17,833 - INFO - Data shape after removal: (39717, 54)
+2026-04-28 13:22:17,837 - INFO - 
+======================================================================
+2026-04-28 13:22:17,838 - INFO - Second Approach: Filtering loan_status
+2026-04-28 13:22:17,838 - INFO - ======================================================================
+2026-04-28 13:22:17,923 - INFO - Original loan_status distribution:
+loan_status
+Fully Paid     32950
+Charged Off     5627
+Current         1140
+Name: count, dtype: int64
+2026-04-28 13:22:17,953 - INFO - Filtered loan_status distribution:
+loan_status
+Fully Paid     32950
+Charged Off     5627
+Current         1140
+Name: count, dtype: int64
+2026-04-28 13:22:17,954 - INFO - Data shape after filtering: (39717, 54)
+2026-04-28 13:22:17,957 - INFO - 
+======================================================================
+2026-04-28 13:22:17,957 - INFO - Third Approach: Removing columns with single unique value
+2026-04-28 13:22:17,958 - INFO - ======================================================================
+2026-04-28 13:22:18,079 - INFO - Found 9 columns with single value: ['pymnt_plan', 'initial_list_status', 'collections_12_mths_ex_med', 'policy_code', 'application_type', 'acc_now_delinq', 'chargeoff_within_12_mths', 'delinq_amnt', 'tax_liens']
+2026-04-28 13:22:18,091 - INFO - 
+======================================================================
+2026-04-28 13:22:18,091 - INFO - Fourth Approach: Removing redundant columns
+2026-04-28 13:22:18,091 - INFO - ======================================================================
+2026-04-28 13:22:18,092 - INFO - Dropping redundant columns: ['url', 'desc']
+2026-04-28 13:22:18,101 - INFO - Data shape after removal: (39717, 43)
+2026-04-28 13:22:18,108 - INFO - 
+======================================================================
+2026-04-28 13:22:18,108 - INFO - Fifth Approach: Converting percentage columns to float
+2026-04-28 13:22:18,109 - INFO - ======================================================================
+2026-04-28 13:22:18,142 - INFO - Converted int_rate
+2026-04-28 13:22:18,162 - INFO - Converted revol_util
+2026-04-28 13:22:18,162 - INFO - 
+======================================================================
+2026-04-28 13:22:18,163 - INFO - Sixth Approach: Converting emp_length to numeric
+2026-04-28 13:22:18,163 - INFO - ======================================================================
+2026-04-28 13:22:18,207 - INFO - Converted emp_length
+2026-04-28 13:22:18,207 - INFO - 
+======================================================================
+2026-04-28 13:22:18,207 - INFO - Seventh Approach: Handling categorical missing values
+2026-04-28 13:22:18,208 - INFO - ======================================================================
+2026-04-28 13:22:18,214 - INFO - Filled 2459 missing emp_title values with 'Unknown'
+2026-04-28 13:22:18,219 - INFO - Filled 71 missing last_pymnt_d values with 'Not Paid'
+2026-04-28 13:22:18,225 - INFO - Filled 2 missing last_credit_pull_d values with mode: May-16
+2026-04-28 13:22:18,226 - INFO - 
+======================================================================
+2026-04-28 13:22:18,227 - INFO - Eighth Approach: Handling numerical missing values
+2026-04-28 13:22:18,227 - INFO - ======================================================================
+2026-04-28 13:22:18,229 - INFO - Filled 697 missing pub_rec_bankruptcies values with 0
+2026-04-28 13:22:18,266 - INFO - Filled 1075 missing emp_length values with median: 4.0
+2026-04-28 13:22:18,268 - INFO - Filled 50 missing revol_util values with median: 49.3
+2026-04-28 13:22:18,268 - INFO - 
+======================================================================
+2026-04-28 13:22:18,269 - INFO - Ninth Approach: Converting and standardizing date columns
+2026-04-28 13:22:18,269 - INFO - ======================================================================
+2026-04-28 13:22:18,376 - INFO - Converted issue_d to datetime
+2026-04-28 13:22:18,380 - INFO - Converted last_credit_pull_d to datetime
+2026-04-28 13:22:21,369 - INFO - Adjusted and converted earliest_cr_line to datetime
+2026-04-28 13:22:21,369 - INFO - 
+======================================================================
+2026-04-28 13:22:21,370 - INFO - Tenth Approach: Creating Credit_history_length feature
+2026-04-28 13:22:21,370 - INFO - ======================================================================
+2026-04-28 13:22:21,455 - INFO - Created Credit_history_length
+2026-04-28 13:22:21,456 - INFO - Range: 17.49 to 80.32 years
+2026-04-28 13:22:21,456 - INFO - 
+======================================================================
+2026-04-28 13:22:21,456 - INFO - STEP 11: Creating credit_score feature
+2026-04-28 13:22:21,456 - INFO - ======================================================================
+2026-04-28 13:22:21,503 - INFO - Created credit_score
+2026-04-28 13:22:21,504 - INFO - Range: 0.5715 to 1.0000
+2026-04-28 13:22:21,504 - INFO - 
+======================================================================
+2026-04-28 13:22:21,504 - INFO - STEP 12: Standardizing emp_title and creating new_emp_title
+2026-04-28 13:22:21,504 - INFO - ======================================================================
+2026-04-28 13:22:21,536 - INFO - Standardized 14 title variations
+2026-04-28 13:22:21,615 - INFO - Created new_emp_title with 44 unique categories
+2026-04-28 13:22:21,616 - INFO - 
+======================================================================
+2026-04-28 13:22:21,617 - INFO - STEP 13: Creating Last Payment Made indicator
+2026-04-28 13:22:21,617 - INFO - ======================================================================
+2026-04-28 13:22:21,625 - INFO - Created Last_Payment_Made
+2026-04-28 13:22:21,630 - INFO - Distribution:
+Last_Payment_Made
+Paid        39646
+Not Paid       71
+Name: count, dtype: int64
+2026-04-28 13:22:21,630 - INFO - 
+======================================================================
+2026-04-28 13:22:21,630 - INFO - STEP 15: Cleaning up employee title columns
+2026-04-28 13:22:21,630 - INFO - ======================================================================
+2026-04-28 13:22:21,641 - INFO - Dropped original emp_title column
+2026-04-28 13:22:21,667 - INFO - Renamed new_emp_title to emp_title
+2026-04-28 13:22:21,671 - INFO - 
+======================================================================
+2026-04-28 13:22:21,671 - INFO - STEP 16: Data Validation
+2026-04-28 13:22:21,671 - INFO - ======================================================================
+2026-04-28 13:22:21,672 - INFO - 
+Final Dataset Info:
+2026-04-28 13:22:21,672 - INFO - Shape: (39717, 47)
+2026-04-28 13:22:21,672 - INFO - Columns: 47
+2026-04-28 13:22:21,672 - INFO - Rows: 39717
+2026-04-28 13:22:21,697 - WARNING - 
+Remaining null values:
+title    11
+dtype: int64
+2026-04-28 13:22:21,697 - INFO - 
+Data Types Summary:
+2026-04-28 13:22:21,725 - INFO - Numerical columns: 30
+2026-04-28 13:22:21,750 - INFO - Categorical columns: 14
+2026-04-28 13:22:21,790 - INFO - 
+Loan Status Distribution:
+2026-04-28 13:22:21,851 - INFO - 
+loan_status
+Fully Paid     32950
+Charged Off     5627
+Current         1140
+Name: count, dtype: int64
+2026-04-28 13:22:21,852 - INFO - 
+======================================================================
+2026-04-28 13:22:21,854 - INFO - STEP 17: Exporting data
+2026-04-28 13:22:21,854 - INFO - ======================================================================
+2026-04-28 13:22:23,146 - INFO - Data exported successfully to: C:\Loan Portfolio Risk Monitoring\Dataset\Processed_Loan_data.csv
+2026-04-28 13:22:23,146 - INFO - File size: 12.77 MB
+2026-04-28 13:22:23,147 - INFO - 
+======================================================================
+2026-04-28 13:22:23,200 - INFO - End Time: 2026-04-28 13:22:23
+2026-04-28 13:22:23,200 - INFO - ======================================================================
+2026-04-28 13:30:24,693 - INFO - 
+======================================================================
+2026-04-28 13:30:24,709 - INFO - LOAN PORTFOLIO RISK MONITORING - DATA PREPARATION
+2026-04-28 13:30:24,709 - INFO - Start Time: 2026-04-28 13:30:24
+2026-04-28 13:30:24,709 - INFO - ======================================================================
+
+2026-04-28 13:30:24,709 - INFO - Loading data from C:\Loan Portfolio Risk Monitoring\Dataset\loan.csv
+2026-04-28 13:30:25,758 - INFO - Data loaded: 39717 rows, 111 columns
+2026-04-28 13:30:25,758 - INFO - 
+======================================================================
+2026-04-28 13:30:25,759 - INFO - First Approach: Removing columns with >40% null values
+2026-04-28 13:30:25,759 - INFO - ======================================================================
+2026-04-28 13:30:25,806 - INFO - Found 57 columns with >40% nulls
+2026-04-28 13:30:25,806 - INFO - Columns to drop: ['mths_since_last_delinq', 'mths_since_last_record', 'next_pymnt_d', 'mths_since_last_major_derog', 'annual_inc_joint', 'dti_joint', 'verification_status_joint', 'tot_coll_amt', 'tot_cur_bal', 'open_acc_6m', 'open_il_6m', 'open_il_12m', 'open_il_24m', 'mths_since_rcnt_il', 'total_bal_il', 'il_util', 'open_rv_12m', 'open_rv_24m', 'max_bal_bc', 'all_util', 'total_rev_hi_lim', 'inq_fi', 'total_cu_tl', 'inq_last_12m', 'acc_open_past_24mths', 'avg_cur_bal', 'bc_open_to_buy', 'bc_util', 'mo_sin_old_il_acct', 'mo_sin_old_rev_tl_op', 'mo_sin_rcnt_rev_tl_op', 'mo_sin_rcnt_tl', 'mort_acc', 'mths_since_recent_bc', 'mths_since_recent_bc_dlq', 'mths_since_recent_inq', 'mths_since_recent_revol_delinq', 'num_accts_ever_120_pd', 'num_actv_bc_tl', 'num_actv_rev_tl', 'num_bc_sats', 'num_bc_tl', 'num_il_tl', 'num_op_rev_tl', 'num_rev_accts', 'num_rev_tl_bal_gt_0', 'num_sats', 'num_tl_120dpd_2m', 'num_tl_30dpd', 'num_tl_90g_dpd_24m', 'num_tl_op_past_12m', 'pct_tl_nvr_dlq', 'percent_bc_gt_75', 'tot_hi_cred_lim', 'total_bal_ex_mort', 'total_bc_limit', 'total_il_high_credit_limit']
+2026-04-28 13:30:25,818 - INFO - Data shape after removal: (39717, 54)
+2026-04-28 13:30:25,827 - INFO - 
+======================================================================
+2026-04-28 13:30:25,829 - INFO - Second Approach: Filtering loan_status
+2026-04-28 13:30:25,829 - INFO - ======================================================================
+2026-04-28 13:30:25,833 - INFO - Original loan_status distribution:
+loan_status
+Fully Paid     32950
+Charged Off     5627
+Current         1140
+Name: count, dtype: int64
+2026-04-28 13:30:25,864 - INFO - Filtered loan_status distribution:
+loan_status
+Fully Paid     32950
+Charged Off     5627
+Current         1140
+Name: count, dtype: int64
+2026-04-28 13:30:25,864 - INFO - Data shape after filtering: (39717, 54)
+2026-04-28 13:30:25,868 - INFO - 
+======================================================================
+2026-04-28 13:30:25,868 - INFO - Third Approach: Removing columns with single unique value
+2026-04-28 13:30:25,868 - INFO - ======================================================================
+2026-04-28 13:30:25,961 - INFO - Found 9 columns with single value: ['pymnt_plan', 'initial_list_status', 'collections_12_mths_ex_med', 'policy_code', 'application_type', 'acc_now_delinq', 'chargeoff_within_12_mths', 'delinq_amnt', 'tax_liens']
+2026-04-28 13:30:25,974 - INFO - 
+======================================================================
+2026-04-28 13:30:25,975 - INFO - Fourth Approach: Removing redundant columns
+2026-04-28 13:30:25,975 - INFO - ======================================================================
+2026-04-28 13:30:25,975 - INFO - Renaming 'id' to 'loan_ids' for clarity
+2026-04-28 13:30:25,976 - INFO - Dropping redundant columns: ['url', 'desc']
+2026-04-28 13:30:25,987 - INFO - Data shape after removal: (39717, 43)
+2026-04-28 13:30:25,993 - INFO - 
+======================================================================
+2026-04-28 13:30:25,993 - INFO - Fifth Approach: Converting percentage columns to float
+2026-04-28 13:30:25,994 - INFO - ======================================================================
+2026-04-28 13:30:26,016 - INFO - Converted int_rate
+2026-04-28 13:30:26,035 - INFO - Converted revol_util
+2026-04-28 13:30:26,035 - INFO - 
+======================================================================
+2026-04-28 13:30:26,035 - INFO - Sixth Approach: Converting emp_length to numeric
+2026-04-28 13:30:26,036 - INFO - ======================================================================
+2026-04-28 13:30:26,081 - INFO - Converted emp_length
+2026-04-28 13:30:26,081 - INFO - 
+======================================================================
+2026-04-28 13:30:26,082 - INFO - Seventh Approach: Handling categorical missing values
+2026-04-28 13:30:26,082 - INFO - ======================================================================
+2026-04-28 13:30:26,088 - INFO - Filled 2459 missing emp_title values with 'Unknown'
+2026-04-28 13:30:26,092 - INFO - Filled 71 missing last_pymnt_d values with 'Not Paid'
+2026-04-28 13:30:26,099 - INFO - Filled 2 missing last_credit_pull_d values with mode: May-16
+2026-04-28 13:30:26,100 - INFO - 
+======================================================================
+2026-04-28 13:30:26,100 - INFO - Eighth Approach: Handling numerical missing values
+2026-04-28 13:30:26,100 - INFO - ======================================================================
+2026-04-28 13:30:26,101 - INFO - Filled 697 missing pub_rec_bankruptcies values with 0
+2026-04-28 13:30:26,104 - INFO - Filled 1075 missing emp_length values with median: 4.0
+2026-04-28 13:30:26,106 - INFO - Filled 50 missing revol_util values with median: 49.3
+2026-04-28 13:30:26,106 - INFO - 
+======================================================================
+2026-04-28 13:30:26,107 - INFO - Ninth Approach: Converting and standardizing date columns
+2026-04-28 13:30:26,107 - INFO - ======================================================================
+2026-04-28 13:30:26,114 - INFO - Converted issue_d to datetime
+2026-04-28 13:30:26,120 - INFO - Converted last_credit_pull_d to datetime
+2026-04-28 13:30:29,196 - INFO - Adjusted and converted earliest_cr_line to datetime
+2026-04-28 13:30:29,197 - INFO - 
+======================================================================
+2026-04-28 13:30:29,197 - INFO - Tenth Approach: Creating Credit_history_length feature
+2026-04-28 13:30:29,197 - INFO - ======================================================================
+2026-04-28 13:30:29,201 - INFO - Created Credit_history_length
+2026-04-28 13:30:29,202 - INFO - Range: 17.49 to 80.32 years
+2026-04-28 13:30:29,203 - INFO - 
+======================================================================
+2026-04-28 13:30:29,203 - INFO - STEP 11: Creating credit_score feature
+2026-04-28 13:30:29,203 - INFO - ======================================================================
+2026-04-28 13:30:29,217 - INFO - Created credit_score
+2026-04-28 13:30:29,220 - INFO - Range: 0.5715 to 1.0000
+2026-04-28 13:30:29,221 - INFO - 
+======================================================================
+2026-04-28 13:30:29,222 - INFO - STEP 12: Standardizing emp_title and creating new_emp_title
+2026-04-28 13:30:29,222 - INFO - ======================================================================
+2026-04-28 13:30:29,257 - INFO - Standardized 14 title variations
+2026-04-28 13:30:29,304 - INFO - Created new_emp_title with 44 unique categories
+2026-04-28 13:30:29,305 - INFO - 
+======================================================================
+2026-04-28 13:30:29,306 - INFO - STEP 13: Creating Last Payment Made indicator
+2026-04-28 13:30:29,306 - INFO - ======================================================================
+2026-04-28 13:30:29,316 - INFO - Created Last_Payment_Made
+2026-04-28 13:30:29,320 - INFO - Distribution:
+Last_Payment_Made
+Paid        39646
+Not Paid       71
+Name: count, dtype: int64
+2026-04-28 13:30:29,320 - INFO - 
+======================================================================
+2026-04-28 13:30:29,321 - INFO - STEP 15: Cleaning up employee title columns
+2026-04-28 13:30:29,321 - INFO - ======================================================================
+2026-04-28 13:30:29,332 - INFO - Dropped original emp_title column
+2026-04-28 13:30:29,358 - INFO - Renamed new_emp_title to emp_title
+2026-04-28 13:30:29,365 - INFO - 
+======================================================================
+2026-04-28 13:30:29,366 - INFO - STEP 16: Data Validation
+2026-04-28 13:30:29,366 - INFO - ======================================================================
+2026-04-28 13:30:29,367 - INFO - 
+Final Dataset Info:
+2026-04-28 13:30:29,367 - INFO - Shape: (39717, 47)
+2026-04-28 13:30:29,368 - INFO - Columns: 47
+2026-04-28 13:30:29,368 - INFO - Rows: 39717
+2026-04-28 13:30:29,394 - WARNING - 
+Remaining null values:
+title    11
+dtype: int64
+2026-04-28 13:30:29,394 - INFO - 
+Data Types Summary:
+2026-04-28 13:30:29,400 - INFO - Numerical columns: 30
+2026-04-28 13:30:29,405 - INFO - Categorical columns: 14
+2026-04-28 13:30:29,405 - INFO - 
+Loan Status Distribution:
+2026-04-28 13:30:29,408 - INFO - 
+loan_status
+Fully Paid     32950
+Charged Off     5627
+Current         1140
+Name: count, dtype: int64
+2026-04-28 13:30:29,408 - INFO - 
+======================================================================
+2026-04-28 13:30:29,408 - INFO - STEP 17: Exporting data
+2026-04-28 13:30:29,409 - INFO - ======================================================================
+2026-04-28 13:30:31,988 - INFO - Data exported successfully to: C:\Loan Portfolio Risk Monitoring\Dataset\Processed_Loan_data.csv
+2026-04-28 13:30:31,993 - INFO - File size: 12.77 MB
+2026-04-28 13:30:31,994 - INFO - 
+======================================================================
+2026-04-28 13:30:32,003 - INFO - End Time: 2026-04-28 13:30:32
+2026-04-28 13:30:32,004 - INFO - ======================================================================
